@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hill Climbing Simulation</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container{
+            background: white;
+            width: 700px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        input{
+            padding: 10px;
+            width: 200px;
+        }
+
+        button{
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        img{
+            margin-top: 20px;
+            width: 100%;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Hill Climbing Simulation</h1>
+
+        <p>
+            Fungsi:
+            f(x) = -x² + 10x
+        </p>
+
+        <form method="POST">
+
+            <input
+                type="number"
+                step="0.1"
+                name="start"
+                placeholder="Masukkan Starting Point"
+                required
+            >
+
+            <button type="submit">
+                Run Simulation
+            </button>
+
+        </form>
+
+        {% if result %}
+
+            <h2>Result</h2>
+
+            <p>
+                <b>Best X:</b>
+                {{ result.best }}
+            </p>
+
+            <p>
+                <b>Best Value:</b>
+                {{ result.value }}
+            </p>
+
+            <img src="{{ result.graph }}">
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
